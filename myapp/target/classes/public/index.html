@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head><title>Simple Form</title></head>
+<body>
+  <h1>Submit Name</h1>
+  <form action="/add" method="post">
+    <input type="text" name="name" required>
+    <button type="submit">Save</button>
+  </form>
+
+  <h2>Saved Names:</h2>
+  <ul id="nameList"></ul>
+
+  <script>
+    fetch("/names")
+      .then(res => res.json())
+      .then(data => {
+        const list = document.getElementById("nameList");
+        data.forEach(name => {
+          const li = document.createElement("li");
+          li.innerText = name;
+          list.appendChild(li);
+        });
+      });
+  </script>
+</body>
+</html>
